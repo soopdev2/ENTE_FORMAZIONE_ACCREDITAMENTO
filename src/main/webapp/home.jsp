@@ -730,8 +730,8 @@
             type="text/javascript"></script>
 
     <!-- Script applicativo -->
-    <script src="assets/pages/scripts/custom/home.js"
-            type="text/javascript"></script>
+    <!--script src="assets/pages/scripts/custom/home.js"
+            type="text/javascript"></script-->
 
     <script type="text/javascript">
 

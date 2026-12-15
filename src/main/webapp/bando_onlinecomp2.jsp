@@ -545,7 +545,7 @@
                             <%} else if (allegato_A_B.equals("B") && !esisteAllegatoB) {
                                 totaledocenti = ActionB.getDocentiAllegatoA(username);
                                 //String tiposoggetto = ActionB.getTipoSoggetto(username);
-                            %>
+%>
                             <div class="portlet-body">
                                 <form name="formregist" role="form" action="Operazioni?action=allegato_B" method="post"  class="form-horizontal" id="formModelloB">
                                     <input type="hidden" name="username" value="<%=username%>"/>
@@ -1572,30 +1572,16 @@
         <input type="hidden" id="totaledocenti" name="totaledocenti" value="<%=totaledocenti%>">
 
         <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
-        <script src='assets/soop/js/utility.js'></script>"></script>
-        <script src="</script>
+        <script src='assets/soop/js/utility.js'></script>
         <script src="Bootstrap2024/assets/js/dataTables.js" type="text/javascript"></script>
         <script src="Bootstrap2024/assets/js/dataTables.bootstrap5.js" type="text/javascript"></script>
         <script src="Bootstrap2024/assets/js/select2.min.js"></script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
         <!-- END CORE PLUGINS -->
         <!-- BEGIN PAGE LEVEL PLUGINS -->
-        <script src="</script>
         <!-- END PAGE LEVEL PLUGINS -->
         <!-- BEGIN THEME GLOBAL SCRIPTS -->
-        <script src="</script>
         <!-- END THEME GLOBAL SCRIPTS -->
         <!-- BEGIN PAGE LEVEL SCRIPTS -->
-        <script src="</script>
         <script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
         <script src="assets/pages/scripts/components-date-time-pickers.min.js" type="text/javascript"></script>
         <script src="assets/soop/js/form-input-mask.min.js" type="text/javascript"></script>

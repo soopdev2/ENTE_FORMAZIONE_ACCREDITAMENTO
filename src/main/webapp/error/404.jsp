@@ -1,9 +1,9 @@
 
-<%@page import="Utility.Utils"%>
+<%@page import="rc.soop.util.Utility"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
 
-    String src2 = Utils.checkAttribute(session, "src");
+    String src2 = Utility.checkAttribute(session, "src");
     String src = src2 == null ? "" : src2 + "/";
 %>
 <html>

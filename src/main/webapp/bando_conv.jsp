@@ -31,7 +31,7 @@
         <link rel="stylesheet" href="Bootstrap2024/assets/css/global.css"/>
         <link rel="stylesheet" href="Bootstrap2024/assets/css/ita.min.css"/>
         <link href='https://fonts.googleapis.com/css?family=Titillium+Web' rel='stylesheet'>
-        
+
         <%
             String bandorif = Utility.checkAttribute(session, "bandorif");
             String username = request.getParameter("userdoc");
@@ -267,8 +267,8 @@
                                         }
                                     %>
                                     <% if (request.getParameter("esito") != null) {
-                        String esi = request.getParameter("esito");
-                        if (esi.equals("ko1")) { %>
+                                            String esi = request.getParameter("esito");
+                                            if (esi.equals("ko1")) { %>
                                     <br>
                                     <% }
                                         }
@@ -347,21 +347,11 @@
 
 
 
-<script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
+<script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"</script>
+<script src="assets/soop/js/utility.js"></script>
+
 <!-- END CORE PLUGINS -->
 <!-- BEGIN PAGE LEVEL PLUGINS -->
-<script src="</script>
 <!-- END PAGE LEVEL PLUGINS -->
 <!-- BEGIN THEME GLOBAL SCRIPTS -->
 <!-- END THEME GLOBAL SCRIPTS -->

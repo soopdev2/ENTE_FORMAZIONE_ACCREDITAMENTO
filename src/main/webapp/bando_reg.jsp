@@ -439,7 +439,7 @@
                         <div class="col-12 text-center">
 
                             <p class="lead">
-                                <%=descbandoB%>
+                                <%=StringEscapeUtils.escapeHtml4(descbandoB)%>
                             </p>
 
                         </div>
@@ -478,7 +478,7 @@
                                 <br>
 
                                 <span>
-                                    <%=ActionB.descr_bandochiuso(bando)%>
+                                    <%=ActionB.descr_bandochiuso(StringEscapeUtils.escapeHtml4(bando))%>
                                 </span>
 
                             </div>

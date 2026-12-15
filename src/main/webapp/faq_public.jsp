@@ -131,9 +131,8 @@
 
         <%@include file="Bootstrap2024/index/login/Footer_login.jsp" %>
 
-        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>"></script>
-        <script src="</script>
+        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
+        <script src="assets/soop/js/utility.js" ></script>
         <script src="assets/pages/scripts/custom/faq_public.js" type="text/javascript"></script>
 
     </body>

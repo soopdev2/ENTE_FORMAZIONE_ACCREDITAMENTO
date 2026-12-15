@@ -224,23 +224,11 @@
 
 
 
-        <script type="text/javascript" src="</script>
         <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
         <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
         <!-- END CORE PLUGINS -->
         <!-- BEGIN PAGE LEVEL PLUGINS -->
         <script src="assets/soop/js/select2.full.min.js" type="text/javascript"></script>
-        <script src="</script>
         <!-- END PAGE LEVEL PLUGINS -->
         <!-- BEGIN THEME GLOBAL SCRIPTS -->
         <!-- END THEME GLOBAL SCRIPTS -->
@@ -250,7 +238,6 @@
 
         <script src="Bootstrap2024/assets/js/dataTables.js" type="text/javascript"></script>
         <script src="Bootstrap2024/assets/js/dataTables.bootstrap5.js" type="text/javascript"></script>
-        <script src="</script>
 
         <!-- custom js -->
         <script type="text/javascript" src="assets/pages/scripts/custom/bando_visdocall.js"></script>

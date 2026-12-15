@@ -342,7 +342,6 @@ public class RelyingPartyHandler {
         }
     }
 
-    
     //CODE:574f846d-41ae-31ea-8ab6-0ff285d3bab3 - STATE:AhGeTQNvM-4bMl0ND_GHpsVJS_1PzrtQvWO29gBI4YWe2vcMEkj9pqYAJOtIfZQV
     protected JSONObject doGetUserInfo(String state, String code)
             throws OIDCException {
@@ -598,62 +597,150 @@ public class RelyingPartyHandler {
         return trustChain;
     }
 
+//    protected TrustChain getOIDCProvider(
+//            String oidcProvider, String trustAnchor, OIDCProfile profile)
+//            throws OIDCException {
+//
+//        if (Validator.isNullOrEmpty(oidcProvider)) {
+//            if (logger.isWarnEnabled()) {
+//                logger.warn(TrustChainException.MissingProvider.DEFAULT_MESSAGE);
+//            }
+//
+//            throw new TrustChainException.MissingProvider();
+//        }
+//
+//        if (Validator.isNullOrEmpty(trustAnchor)) {
+//            trustAnchor = options.getProviders(profile).get(oidcProvider);
+//
+//            if (Validator.isNullOrEmpty(trustAnchor)) {
+//                trustAnchor = options.getDefaultTrustAnchor();
+//            }
+//        }
+//
+//        if (!options.getTrustAnchors().contains(trustAnchor)) {
+//            logger.warn(TrustChainException.InvalidTrustAnchor.DEFAULT_MESSAGE);
+//
+//            throw new TrustChainException.InvalidTrustAnchor();
+//        }
+//
+//        TrustChain trustChain = persistence.fetchTrustChain(oidcProvider, trustAnchor);
+//
+//        boolean discover = false;
+//
+//        if (trustChain == null) {
+//            logger.info("TrustChain not found for {}", oidcProvider);
+//
+//            discover = true;
+//        } else if (!trustChain.isActive()) {
+//            String msg = TrustChainException.TrustChainDisabled.getDefaultMessage(
+//                    trustChain.getModifiedDate());
+//
+//            if (logger.isWarnEnabled()) {
+//                logger.warn(msg);
+//            }
+//
+//            throw new TrustChainException.TrustChainDisabled(msg);
+//        } else if (trustChain.isExpired()) {
+//            logger.warn(
+//                    String.format(
+//                            "TrustChain found but EXPIRED at %s.",
+//                            trustChain.getExpiresOn().toString()));
+//            logger.warn("Try to renew the trust chain");
+//
+//            discover = true;
+//        }
+//
+//        if (discover) {
+//            trustChain = getOrCreateTrustChain(
+//                    oidcProvider, trustAnchor, OIDCConstants.OPENID_PROVIDER, true);
+//        }
+//
+//        return trustChain;
+//    }
     protected TrustChain getOIDCProvider(
             String oidcProvider, String trustAnchor, OIDCProfile profile)
             throws OIDCException {
 
         if (Validator.isNullOrEmpty(oidcProvider)) {
-            if (logger.isWarnEnabled()) {
-                logger.warn(TrustChainException.MissingProvider.DEFAULT_MESSAGE);
-            }
-
+            logger.warn(TrustChainException.MissingProvider.DEFAULT_MESSAGE);
             throw new TrustChainException.MissingProvider();
         }
 
-        if (Validator.isNullOrEmpty(trustAnchor)) {
-            trustAnchor = options.getProviders(profile).get(oidcProvider);
+        // Retrieve trusted provider configuration
+        Map<String, String> configuredProviders = options.getProviders(profile);
 
-            if (Validator.isNullOrEmpty(trustAnchor)) {
-                trustAnchor = options.getDefaultTrustAnchor();
-            }
-        }
-
-        if (!options.getTrustAnchors().contains(trustAnchor)) {
-            logger.warn(TrustChainException.InvalidTrustAnchor.DEFAULT_MESSAGE);
-
+        if (configuredProviders == null || configuredProviders.isEmpty()) {
             throw new TrustChainException.InvalidTrustAnchor();
         }
 
-        TrustChain trustChain = persistence.fetchTrustChain(oidcProvider, trustAnchor);
+        // Resolve the provider using a trusted configuration key.
+        // Never pass the HTTP parameter directly to network-related operations.
+        String trustedProvider = null;
+        String configuredTrustAnchor = null;
+
+        for (Map.Entry<String, String> entry : configuredProviders.entrySet()) {
+            if (entry.getKey().equals(oidcProvider)) {
+                trustedProvider = entry.getKey();
+                configuredTrustAnchor = entry.getValue();
+                break;
+            }
+        }
+
+        // Reject unknown providers
+        if (trustedProvider == null) {
+            logger.warn("Rejected unconfigured OIDC provider");
+            throw new TrustChainException.InvalidTrustAnchor();
+        }
+
+        // Resolve default Trust Anchor from trusted configuration
+        if (Validator.isNullOrEmpty(configuredTrustAnchor)) {
+            configuredTrustAnchor = options.getDefaultTrustAnchor();
+        }
+
+        // Reject externally supplied Trust Anchor if different
+        if (!Validator.isNullOrEmpty(trustAnchor)
+                && !Objects.equals(trustAnchor, configuredTrustAnchor)) {
+            logger.warn("Rejected unauthorized Trust Anchor");
+            throw new TrustChainException.InvalidTrustAnchor();
+        }
+
+        // Validate configured Trust Anchor
+        if (Validator.isNullOrEmpty(configuredTrustAnchor)
+                || !options.getTrustAnchors().contains(configuredTrustAnchor)) {
+            logger.warn(TrustChainException.InvalidTrustAnchor.DEFAULT_MESSAGE);
+            throw new TrustChainException.InvalidTrustAnchor();
+        }
+
+        // Use only trusted configuration values below this point
+        TrustChain trustChain
+                = persistence.fetchTrustChain(trustedProvider, configuredTrustAnchor);
 
         boolean discover = false;
 
         if (trustChain == null) {
-            logger.info("TrustChain not found for {}", oidcProvider);
-
+            logger.info("TrustChain not found for configured provider");
             discover = true;
+
         } else if (!trustChain.isActive()) {
+
             String msg = TrustChainException.TrustChainDisabled.getDefaultMessage(
                     trustChain.getModifiedDate());
 
-            if (logger.isWarnEnabled()) {
-                logger.warn(msg);
-            }
-
+            logger.warn(msg);
             throw new TrustChainException.TrustChainDisabled(msg);
-        } else if (trustChain.isExpired()) {
-            logger.warn(
-                    String.format(
-                            "TrustChain found but EXPIRED at %s.",
-                            trustChain.getExpiresOn().toString()));
-            logger.warn("Try to renew the trust chain");
 
+        } else if (trustChain.isExpired()) {
+
+            logger.warn("TrustChain expired. Renewal required.");
             discover = true;
         }
 
         if (discover) {
             trustChain = getOrCreateTrustChain(
-                    oidcProvider, trustAnchor, OIDCConstants.OPENID_PROVIDER, true);
+                    trustedProvider,
+                    configuredTrustAnchor,
+                    OIDCConstants.OPENID_PROVIDER,
+                    true);
         }
 
         return trustChain;

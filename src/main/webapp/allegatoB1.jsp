@@ -1,3 +1,6 @@
+<%@page import="rc.soop.entity.Attivita_docenti_rc"%>
+<%@page import="rc.soop.entity.Fontifin_rc"%>
+<%@page import="rc.soop.entity.Inquadramento_rc"%>
 ﻿<%-- 
     Document   : bando_index2
     Created on : 28-lug-2017, 15.43.51
@@ -86,30 +89,15 @@
         <!-- END THEME LAYOUT STYLES -->
         <link rel="shortcut icon" href="favicon.ico" /> 
 
-        <script src="</script>
-        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
+        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
+        <script src='assets/soop/js/utility.js'></script>
         <!-- END CORE PLUGINS -->
         <!-- BEGIN PAGE LEVEL PLUGINS -->
-        <script src="</script>
         <!-- END PAGE LEVEL PLUGINS -->
         <!-- BEGIN THEME GLOBAL SCRIPTS -->
-        <script src="</script>
-        <script src="</script>
         <script src="assets/pages/scripts/dashboard.min.js" type="text/javascript"></script>
         <!-- END THEME GLOBAL SCRIPTS -->
         <!-- BEGIN PAGE LEVEL SCRIPTS -->
-        <script src="</script>
         <script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
         <script src="assets/pages/scripts/components-date-time-pickers.min.js" type="text/javascript"></script>
         <script src="assets/soop/js/form-input-mask.min.js" type="text/javascript"></script>
@@ -221,7 +209,7 @@
                             <h3 class="page-title">Homepage</h3>
                         </div>
                         <div class="col-md-3" style="text-align: right;">
-<!--                            <img src="assets/soop/img/logo_blue_1.png" alt="logo" height="70px"/>-->
+                            <!--                            <img src="assets/soop/img/logo_blue_1.png" alt="logo" height="70px"/>-->
                         </div>
                     </div>
                     <%
@@ -266,9 +254,9 @@
                         </div>
                     </div>
                     <%}
-                        ArrayList<Items> attivita = ActionB.query_attivita_docenti_rc();
-                        ArrayList<Items> inquadr = ActionB.query_inquadramento_rc();
-                        ArrayList<Items> fonti = ActionB.query_fontifin_rc();
+                        ArrayList<Attivita_docenti_rc> attivita = ActionB.query_attivita_docenti_rc();
+                        ArrayList<Inquadramento_rc> inquadr = ActionB.query_inquadramento_rc();
+                        ArrayList<Fontifin_rc> fonti = ActionB.query_fontifin_rc();
                     %>
                     <div class="row">
                         <div class="col-md-12">
@@ -418,7 +406,7 @@
                                                                         <select id="tipo<%=s%>" name="tipo<%=s%>" class="form-control select2" data-placeholder="..." >
                                                                             <option value="">...</option>
                                                                             <%for (int p = 0; p < inquadr.size(); p++) {%>
-                                                                            <option value="<%=Utility.sanitizeInput(String.valueOf(inquadr.get(p).getCodice()))%>"><%=Utility.sanitizeInput(inquadr.get(p).getDescrizione())%></option>
+                                                                            <option value="<%=Utility.sanitizeInput(String.valueOf(inquadr.get(p).getId()))%>"><%=Utility.sanitizeInput(inquadr.get(p).getDescrizione())%></option>
                                                                             <%}%>
                                                                         </select>
 

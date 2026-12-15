@@ -151,45 +151,32 @@
             </div>
         </div>
         <%}%>
-    </div>
-    <%@include file="Bootstrap2024/index/login/Footer_login.jsp" %>
-</div>
-<!-- END FOOTER -->
-<!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
-<!-- BEGIN CORE PLUGINS -->
-<!--[if lt IE 9]>
-   <script src="assets/plugins/respond.min.js"></script>
-   <script src="assets/plugins/excanvas.min.js"></script> 
-   <![endif]-->
-<script src="</script>
-<script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<script src="</script>
-<!-- END CORE PLUGINS -->
-<!-- BEGIN PAGE LEVEL PLUGINS -->
-<script src="</script>
-<!-- END PAGE LEVEL PLUGINS -->
-<!-- BEGIN THEME GLOBAL SCRIPTS -->
-<!-- END THEME GLOBAL SCRIPTS -->
-<!-- BEGIN PAGE LEVEL SCRIPTS -->
-<script src="Bootstrap2024/assets/js/select2.min.js" type="text/javascript"></script>
-<script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
-<script src="assets/pages/scripts/components-date-time-pickers.min.js" type="text/javascript"></script>
-<!-- END PAGE LEVEL SCRIPTS -->
-<script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
-<!-- BEGIN THEME LAYOUT SCRIPTS -->
-<!-- custom js -->
-<script src="assets/pages/scripts/custom/bando_updoc_rup.js" type="text/javascript"></script>
-</body>
-<!-- END BODY -->
+        <%@include file="Bootstrap2024/index/login/Footer_login.jsp" %>
+        <!-- END FOOTER -->
+        <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+        <!-- BEGIN CORE PLUGINS -->
+        <!--[if lt IE 9]>
+           <script src="assets/plugins/respond.min.js"></script>
+           <script src="assets/plugins/excanvas.min.js"></script> 
+           <![endif]-->
+        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
+        <script src='assets/soop/js/utility.js'></script>
+
+        <!-- END CORE PLUGINS -->
+        <!-- BEGIN PAGE LEVEL PLUGINS -->
+        <!-- END PAGE LEVEL PLUGINS -->
+        <!-- BEGIN THEME GLOBAL SCRIPTS -->
+        <!-- END THEME GLOBAL SCRIPTS -->
+        <!-- BEGIN PAGE LEVEL SCRIPTS -->
+        <script src="Bootstrap2024/assets/js/select2.min.js" type="text/javascript"></script>
+        <script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
+        <script src="assets/pages/scripts/components-date-time-pickers.min.js" type="text/javascript"></script>
+        <!-- END PAGE LEVEL SCRIPTS -->
+        <script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
+        <!-- BEGIN THEME LAYOUT SCRIPTS -->
+        <!-- custom js -->
+        <script src="assets/pages/scripts/custom/bando_updoc_rup.js" type="text/javascript"></script>
+    </body>
+    <!-- END BODY -->
 </html>
 <!-- Localized -->

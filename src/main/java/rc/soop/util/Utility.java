@@ -55,7 +55,8 @@ import org.apache.commons.compress.archivers.ArchiveStreamFactory;
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 import static org.apache.commons.io.FilenameUtils.getExtension;
 import static org.apache.commons.io.IOUtils.copy;
-import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
+//    import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
+import java.security.SecureRandom;
 import static org.apache.commons.lang3.StringUtils.replace;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.joda.time.DateTime;
@@ -138,27 +139,52 @@ public class Utility {
         }
         return "";
     }
+//
+//    public static String generaId() {
+//        String random = randomAlphanumeric(5).trim();
+//        return new DateTime().toString("yyMMddHHmmssSSS") + random;
+//    }
+//
+//    public static String generaId(int ra) {
+//        String random = randomAlphanumeric(ra - 15).trim();
+//        return new DateTime().toString("yyMMddHHmmssSSS") + random;
+//    }
+//
+//    public static String randomP() {
+//        try {
+//            return randomAlphanumeric(6) + "!1";
+//        } catch (Exception e) {
+//            final SecureRandom random = new SecureRandom();
+//            String r = new BigInteger(130, random).toString(32);
+//            r = r.substring(0, 6);
+//            r = r + "!1";
+//            return r;
+//        }
+//    }
 
     public static String generaId() {
-        String random = randomAlphanumeric(5).trim();
+        String random = generateSecureRandomString(5);
+
         return new DateTime().toString("yyMMddHHmmssSSS") + random;
     }
 
     public static String generaId(int ra) {
-        String random = randomAlphanumeric(ra - 15).trim();
+
+        if (ra <= 15) {
+            throw new IllegalArgumentException(
+                    "ID length must be greater than 15");
+        }
+
+        String random = generateSecureRandomString(ra - 15);
+
         return new DateTime().toString("yyMMddHHmmssSSS") + random;
     }
 
     public static String randomP() {
-        try {
-            return randomAlphanumeric(6) + "!1";
-        } catch (Exception e) {
-            final SecureRandom random = new SecureRandom();
-            String r = new BigInteger(130, random).toString(32);
-            r = r.substring(0, 6);
-            r = r + "!1";
-            return r;
-        }
+
+        String random = generateSecureRandomString(6);
+
+        return random + "!1";
     }
 
     public static String formatUTFtoLatin(String sequence) {
@@ -321,7 +347,7 @@ public class Utility {
                             atLeastOnePageAdded = true;
                         }
                         pdfReader.close();
-                        
+
                     }
 
                 } catch (IllegalArgumentException ex) {
@@ -750,12 +776,12 @@ public class Utility {
 
     // public static String convertTS_Italy(Timestamp ts1) {
     //// LocalDateTime ldt = ts1.toLocalDateTime();
-    //// Date d1 = Date.from(ldt.atZone(ZoneOffset.UTC).toInstant());
-    // return new SimpleDateFormat(timestampSQL).format(ts1);
-    // }
-    
-    
-    public static Long ParseLong(String param) {
+        //// Date d1 = Date.from(ldt.atZone(ZoneOffset.UTC).toInstant());
+        // return new SimpleDateFormat(timestampSQL).format(ts1);
+        // }
+
+
+        public static Long ParseLong(String param) {
         try {
             if (param != null) {
                 return Long.valueOf(param);
@@ -764,5 +790,26 @@ public class Utility {
             trackingAction("ERROR SYSTEM", estraiEccezione(e));
         }
         return null;
+    }
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+
+    private static final String ALPHANUMERIC
+            = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    private static String generateSecureRandomString(int length) {
+
+        if (length <= 0) {
+            throw new IllegalArgumentException("Length must be positive");
+        }
+
+        StringBuilder result = new StringBuilder(length);
+
+        for (int i = 0; i < length; i++) {
+            result.append(ALPHANUMERIC.charAt(
+                    SECURE_RANDOM.nextInt(ALPHANUMERIC.length())));
+        }
+
+        return result.toString();
     }
 }

@@ -20,13 +20,13 @@
         <link rel="stylesheet" href="Bootstrap2024/assets/css/global.css"/>
         <link rel="stylesheet" href="Bootstrap2024/assets/css/ita.min.css"/>
         <link href='https://fonts.googleapis.com/css?family=Titillium+Web' rel='stylesheet'>
-    <!-- END HEAD -->
+        <!-- END HEAD -->
 
-    <% String err = request.getParameter("err");
-        if (err == null) {
-            err = "-1";
-        }
-    %>
+        <% String err = request.getParameter("err");
+            if (err == null) {
+                err = "-1";
+            }
+        %>
 
     <body class="text-center">
         <br>
@@ -35,7 +35,7 @@
                 <div class="row">
                     <div class="container">
                         <center>
-<!--                            <img src="assets/soop/img/logo_blue_1.png" alt="logo" style="max-width: 100%; height: 150px;"/>-->
+                            <!--                            <img src="assets/soop/img/logo_blue_1.png" alt="logo" style="max-width: 100%; height: 150px;"/>-->
                         </center>
                     </div>
                 </div>
@@ -74,14 +74,9 @@
     <script src="</script> 
     <![endif]-->
             <!-- BEGIN CORE PLUGINS -->
-            <script src="</script>
-            <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-            <script src="</script>
-            <script src="</script>
-            <script src="</script>
-            <script src="</script>
-            <script src="</script>
+            <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
+            <script src='assets/soop/js/utility.js'></script>
+
             <!-- END CORE PLUGINS -->
             <!-- BEGIN THEME GLOBAL SCRIPTS -->
             <!-- END THEME GLOBAL SCRIPTS -->

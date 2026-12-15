@@ -23,6 +23,10 @@
         <servlet-class>rc.soop.servlet.Spid</servlet-class>
     </servlet>
     <servlet>
+        <servlet-name>AuthServlet</servlet-name>
+        <servlet-class>rc.soop.servlet.AuthServlet</servlet-class>
+    </servlet>
+    <servlet>
         <servlet-name>Operazioni</servlet-name>
         <servlet-class>rc.soop.servlet.Operazioni</servlet-class>
     </servlet>
@@ -41,6 +45,10 @@
     <servlet-mapping>
         <servlet-name>Spid</servlet-name>
         <url-pattern>/Spid</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AuthServlet</servlet-name>
+        <url-pattern>/AuthServlet</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>Download</servlet-name>

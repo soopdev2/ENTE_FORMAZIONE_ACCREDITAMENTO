@@ -164,7 +164,7 @@
                             <h3 class="page-title">Carica documenti</h3>
                         </div>
                         <div class="col-md-3" style="text-align: right;">
-<!--                            <img src="assets/soop/img/logo_blue_1.png" alt="logo" height="70px"/>-->
+                            <!--                            <img src="assets/soop/img/logo_blue_1.png" alt="logo" height="70px"/>-->
                         </div>
                     </div>
 
@@ -334,30 +334,17 @@
 
 
 
-        <script src="</script>
-        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
+        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
+        <script src='assets/soop/js/utility.js'></script>
         <!-- END CORE PLUGINS -->
         <!-- BEGIN PAGE LEVEL PLUGINS -->
         <script src="assets/soop/js/select2.full.min.js" type="text/javascript"></script>
-        <script src="</script>
         <!-- END PAGE LEVEL PLUGINS -->
         <!-- BEGIN THEME GLOBAL SCRIPTS -->
         <script src="assets/pages/scripts/dashboard.min.js" type="text/javascript"></script>
         <!-- END THEME GLOBAL SCRIPTS -->
         <!-- BEGIN PAGE LEVEL SCRIPTS -->
         <script src="assets/pages/scripts/components-select2.min.js" type="text/javascript"></script>
-        <script src="</script>
         <script src="assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
         <script src="assets/pages/scripts/components-date-time-pickers.min.js" type="text/javascript"></script>
         <script src="assets/soop/js/form-input-mask.min.js" type="text/javascript"></script>

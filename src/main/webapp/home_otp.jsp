@@ -21,7 +21,7 @@
         <link rel="stylesheet" href="Bootstrap2024/assets/css/global.css"/>
         <link rel="stylesheet" href="Bootstrap2024/assets/css/ita.min.css"/>
         <link href='https://fonts.googleapis.com/css?family=Titillium+Web' rel='stylesheet'>
-    <!-- END HEAD -->
+        <!-- END HEAD -->
 
     <body class=" login" onload="sel();" style="background-image: url(assets/pages/img/bg-3.jpg);">
         <!-- BEGIN LOGO -->
@@ -197,19 +197,10 @@
 <script src="../</script> 
 <![endif]-->
         <!-- BEGIN CORE PLUGINS -->
-        <script src="</script>
-        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js
-        <script src='assets/soop/js/utility.js'></script>" type="text/javascript"></script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
+        <script src="Bootstrap2024/assets/js/bootstrap-italia.bundle.min.js"></script>
+        <script src='assets/soop/js/utility.js'></script>
         <!-- END CORE PLUGINS -->
         <!-- BEGIN PAGE LEVEL PLUGINS -->
-        <script src="</script>
-        <script src="</script>
-        <script src="</script>
         <!-- END PAGE LEVEL PLUGINS -->
         <!-- BEGIN THEME GLOBAL SCRIPTS -->
         <!-- END THEME GLOBAL SCRIPTS -->
