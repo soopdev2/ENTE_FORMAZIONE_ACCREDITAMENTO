@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Map;
 
 import it.spid.cie.oidc.util.Validator;
-import net.jcip.annotations.Immutable;
+import org.hibernate.annotations.Immutable;
 
 @Immutable
 public abstract class ClaimItem implements Serializable {

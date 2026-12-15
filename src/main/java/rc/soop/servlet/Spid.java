@@ -77,14 +77,6 @@ public class Spid extends HttpServlet {
             return;
         }
 
-        /*
-         * IMPORTANTE:
-         * Provider ed Entity ID devono corrispondere
-         * a valori autorizzati nella configurazione SPID.
-         *
-         * Non accettare provider arbitrari provenienti
-         * dalla richiesta HTTP.
-         */
         String profile = "spid";
         String trustAnchor = "";
         String scope = "openid";
@@ -592,9 +584,6 @@ public class Spid extends HttpServlet {
                 .setTrustMarkIssuers(trustMarkIssuers);
     }
 
-    // =====================================================
-    // HTTP GET
-    // =====================================================
     @Override
     protected void doGet(
             HttpServletRequest request,
@@ -632,9 +621,6 @@ public class Spid extends HttpServlet {
         }
     }
 
-    // =====================================================
-    // HTTP POST
-    // =====================================================
     @Override
     protected void doPost(
             HttpServletRequest request,
@@ -660,24 +646,4 @@ public class Spid extends HttpServlet {
         }
     }
 
-    // =====================================================
-    // DISTRUZIONE SERVLET
-    // =====================================================
-    @Override
-    public void destroy() {
-
-        if (dataSource != null && !dataSource.isClosed()) {
-            dataSource.close();
-        }
-
-        super.destroy();
-    }
-
-    // =====================================================
-    // INFORMAZIONI SERVLET
-    // =====================================================
-    @Override
-    public String getServletInfo() {
-        return "SPID Authentication Servlet";
-    }
 }
